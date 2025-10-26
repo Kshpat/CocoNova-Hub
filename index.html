@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CocoNova - From Craving to Caring</title>
+    <style>
+        :root {
+            --color-brown-600-rgb: 59, 32, 26;
+            --color-teal-500-rgb: 230, 167, 0;
+            --color-slate-900-rgb: 0, 0, 0;
+            --color-slate-500-rgb: 59, 32, 26;
+            --color-background: #f4f0e8;
+            --color-surface: #f4f0e8;
+            --color-text: #000000;
+            --color-text-secondary: #3b201a;
+            --color-primary: #e6a700;
+            --color-primary-hover: #3b201a;
+            --chocolate: #3b201a;
+            --chocolate-light: #3b201a;
+            --mint: #e6a700;
+            --mint-light: #f4f0e8;
+            --cream: #f4f0e8;
+            --accent: #e60000;
+            --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: #000000;
+                --color-surface: #000000;
+                --color-text: #f4f0e8;
+                --color-text-secondary: #e6a700;
+                --color-primary: #e6a700;
+                --color-primary-hover: #f4f0e8;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, rgba(230,167,0,0.12), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(59,32,26,0.15), transparent 50%),
+                        #f4f0e8;
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #e6a700;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(230,167,0,0.6);
+            animation: float 20s infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            background: linear-gradient(90deg, #3b201a 0%, #000000 60%, #3b201a 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            header {
+                background: linear-gradient(90deg, #3b201a 0%, #000000 60%, #3b201a 100%);
+            }
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            border: 2px solid rgba(230,167,0,0.6);
+            box-shadow: 0 0 16px rgba(230,167,0,0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 24px rgba(230,167,0,0.5);
+        }
+
+        .contact-email {
+            color: #e6a700;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(230,167,0,0.35);
+        }
+
+        .contact-email:hover {
+            color: #000000;
+            background: #e6a700;
+            transform: translateY(-2px);
+        }
+
+        .contact-email::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #e6a700;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .contact-email:hover::after {
+            width: 0;
+            left: 50%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #3b201a, #e6a700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: #e6a700;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #3b201a;
+        }
+
+        /* Poster Section */
+        .poster-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+        }
+
+        .poster-container {
+            width: 987px;
+            height: 705px;
+            max-width: 100%;
+            border: 3px solid #e6a700;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 24px rgba(230,167,0,0.25);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .poster-container {
+                background: rgba(0, 0, 0, 0.9);
+            }
+        }
+
+        .poster-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 32px rgba(230,167,0,0.4);
+        }
+
+        .poster-placeholder {
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            text-align: center;
+        }
+
+        .poster-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Content Sections */
+        .intro-section,
+        .product-section,
+        .mission-section,
+        .cta-section {
+            background: #f4f0e8;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(59,32,26,0.25);
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 900px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .intro-section,
+            .product-section,
+            .mission-section,
+            .cta-section {
+                background: rgba(0, 0, 0, 0.8);
+                border: 1px solid rgba(230,167,0,0.25);
+            }
+        }
+
+        .intro-section p,
+        .product-section p,
+        .mission-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+
+        /* Key Highlights */
+        .highlights-grid,
+        .ingredients-grid,
+        .flavors-grid {
+            display: grid;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .ingredients-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .flavors-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .founder-card {
+            background: #f4f0e8;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 35px 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59,32,26,0.25);
+            border-left: 4px solid #e6a700;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .founder-card {
+                background: rgba(0, 0, 0, 0.9);
+                border: 1px solid rgba(230,167,0,0.25);
+                border-left: 4px solid #e6a700;
+            }
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(230,167,0,0.15));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .founder-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 20px rgba(230,167,0,0.4);
+        }
+
+        .founder-card:hover::before {
+            opacity: 1;
+        }
+
+        .founder-initial {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e6a700;
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(230,167,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .founder-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #3b201a;
+            position: relative;
+            z-index: 1;
+            margin: 0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .founder-name {
+                color: #e6a700;
+            }
+        }
+
+        .highlight-card,
+        .ingredient-card,
+        .flavor-card {
+            background: #f4f0e8;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #e6a700;
+            border: 1px solid rgba(59,32,26,0.25);
+            border-left: 4px solid #e6a700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .highlight-card {
+                background: rgba(0, 0, 0, 0.9);
+                border: 1px solid rgba(230,167,0,0.25);
+                border-left: 4px solid #e6a700;
+            }
+        }
+
+        .ingredient-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .ingredient-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e6a700;
+            min-width: 35px;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(230,167,0,0.4);
+        }
+
+        .ingredient-text {
+            font-size: 1.1rem;
+            color: #3b201a;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .flavor-card {
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        .flavor-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .flavor-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #3b201a;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-card::before,
+        .ingredient-card::before,
+        .flavor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(230,167,0,0.15));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .highlight-card:hover,
+        .ingredient-card:hover,
+        .flavor-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 20px rgba(230,167,0,0.4);
+        }
+
+        .highlight-card:hover::before,
+        .ingredient-card:hover::before,
+        .flavor-card:hover::before {
+            opacity: 1;
+        }
+
+        .highlight-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            background: #e6a700;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(230,167,0,0.55);
+        }
+
+        .highlight-text {
+            font-size: 1.1rem;
+            color: var(--color-text);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(90deg, rgba(230,167,0,0.12), rgba(230,167,0,0.06));
+            border: 1px solid rgba(230,167,0,0.35) !important;
+            padding: 60px 50px;
+        }
+
+        .cta-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #3b201a;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+
+            .contact-email {
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .poster-container {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 987 / 705;
+            }
+
+            .intro-section,
+            .product-section,
+            .mission-section,
+            .cta-section {
+                padding: 30px 20px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-text {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Floating Particles -->
+    <div id="particles-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="https://i.ibb.co/FqKSGfWL/Whats-App-Image-2025-10-25-at-22-50-26-a67cafbe.jpg" alt="CocoNova Logo">
+        </div>
+        <a href="mailto:coconovo129@gmail.com" class="contact-email">coconovo129@gmail.com</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>CocoNova</h1>
+        <p class="hero-subtitle">From Craving to Caring</p>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="section intro-section">
+        <div class="container">
+            <p>Coconova is blend of taste, science and social impact. We start from craving to caring, it is paltable and exquisite option for tobacco addicted teens.</p>
+        </div>
+    </section>
+
+    <!-- Poster Section -->
+    <section class="section poster-section">
+        <div class="poster-container">
+            <img src="https://i.ibb.co/5gSdFHHY/Whats-App-Image-2025-10-26-at-10-08-27-9aa4a61b.jpg" alt="CocoNova Poster" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Product Description Section -->
+    <section class="section product-section">
+        <div class="container">
+            <h2 class="section-title">The CocoNova Difference</h2>
+            <p>CocoNova is an innovative choco-based wellness treat designed to support individuals in overcoming tobacco addiction. Enriched with natural mood-boosting and antioxidant ingredients, CocoNova offers a satisfying and healthier alternative to harmful habits. Each bite is crafted to calm cravings, uplift mood, and make the journey toward a tobacco-free life a little sweeter.</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="section mission-section">
+        <div class="container">
+            <h2 class="section-title">Our Mission</h2>
+            <p>It's a movement toward better health and awareness. Our initiative focuses on spreading education about the dangers of tobacco, promoting healthy habits among adolescents, and empowering underprivileged communities through partnerships with NGOs and government schemes.</p>
+        </div>
+    </section>
+
+    <!-- Key Highlights Section -->
+    <section class="section highlights-section">
+        <div class="container">
+            <h2 class="section-title">✨ Key Highlights</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">🌿</div>
+                    <p class="highlight-text">Helps reduce tobacco cravings naturally</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">✅</div>
+                    <p class="highlight-text">Made with safe, accessible ingredients</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">😌</div>
+                    <p class="highlight-text">Promotes mental relaxation and positivity</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">🤝</div>
+                    <p class="highlight-text">Socially driven project supporting youth awareness</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">📋</div>
+                    <p class="highlight-text">Includes planner and motivational tools to track progress</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">♻️</div>
+                    <p class="highlight-text">Biodegradable packaging</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="section ingredients-section">
+        <div class="container">
+            <h2 class="section-title">🌱 Natural Ingredients</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--color-text-secondary); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">CocoNova is crafted with carefully selected natural ingredients that work together to support your wellness journey:</p>
+            <div class="ingredients-grid">
+                <div class="ingredient-card">
+                    <div class="ingredient-number">1</div>
+                    <p class="ingredient-text">Cocos nucifera powder</p>
+                </div>
+                <div class="ingredient-card">
+                    <div class="ingredient-number">2</div>
+                    <p class="ingredient-text">Stevia</p>
+                </div>
+                <div class="ingredient-card">
+                    <div class="ingredient-number">3</div>
+                    <p class="ingredient-text">Vitamin B12</p>
+                </div>
+                <div class="ingredient-card">
+                    <div class="ingredient-number">4</div>
+                    <p class="ingredient-text">Ascorbic acid</p>
+                </div>
+                <div class="ingredient-card">
+                    <div class="ingredient-number">5</div>
+                    <p class="ingredient-text">Theobroma cacao extract</p>
+                </div>
+                <div class="ingredient-card">
+                    <div class="ingredient-number">6</div>
+                    <p class="ingredient-text">Anxiety reducing herbal ingredients</p>
+                </div>
+                <div class="ingredient-card">
+                    <div class="ingredient-number">7</div>
+                    <p class="ingredient-text">Sunflower lecithin</p>
+                </div>
+                <div class="ingredient-card">
+                    <div class="ingredient-number">8</div>
+                    <p class="ingredient-text">Chromium picolinate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section class="section flavors-section">
+        <div class="container">
+            <h2 class="section-title">Available Flavors ✨</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--color-text-secondary); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">Choose from our delicious range of flavors to make your wellness journey more enjoyable:</p>
+            <div class="flavors-grid">
+                <div class="flavor-card">
+                    <div class="flavor-icon">🌿</div>
+                    <p class="flavor-name">Mint</p>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-icon">🌰</div>
+                    <p class="flavor-name">Cardamom</p>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-icon">🍦</div>
+                    <p class="flavor-name">Vanilla</p>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-icon">🍊</div>
+                    <p class="flavor-name">Orange</p>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-icon">🍓</div>
+                    <p class="flavor-name">Strawberry</p>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-icon">🥥</div>
+                    <p class="flavor-name">Coconut</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why CocoNova Section -->
+    <section class="section mission-section">
+        <div class="container">
+            <h2 class="section-title">Why CocoNova?</h2>
+            <p>CocoNova's main initiative is to make adolescents in rural part of India tobacco free. It is blend of socioeconomic impact with a scientific approach.</p>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="section founders-section">
+        <div class="container">
+            <h2 class="section-title">👥 Founders</h2>
+            <div class="founders-grid">
+                <div class="founder-card">
+                    <div class="founder-initial">A</div>
+                    <p class="founder-name">Aditi Pandit</p>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-initial">L</div>
+                    <p class="founder-name">Laxmi Pathak</p>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-initial">G</div>
+                    <p class="founder-name">Gauri Gupta</p>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-initial">O</div>
+                    <p class="founder-name">Omkar Salve</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <p class="cta-text">Join us in creating a healthier, happier, and tobacco-free future — one CocoNova at a time.</p>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Smooth parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero');
+            
+            parallaxElements.forEach(element => {
+                const speed = 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add hover glow effect to cards
+        document.querySelectorAll('.highlight-card, .ingredient-card, .flavor-card, .founder-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 0 20px rgba(230,167,0,0.4)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
